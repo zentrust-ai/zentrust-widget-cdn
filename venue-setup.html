@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Set up Ava for your venue</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fafaf7;--card:#fff;--band:#f0ede5;--ink:#2a2620;--body:#3d3a35;--mute:#746a59;--line:#e0dace;--field:#8f8674;--sage:#4d5c3e;--sage-d:#3c4930;--sage-l:#e9eee2;--amber:#7a4d00;--amber-l:#fdf1d8;--red:#9c2f22;--red-l:#fbe9e6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/1.55 'DM Sans',-apple-system,'Segoe UI',sans-serif;color:var(--body);background:var(--paper);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #9db183;outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 28px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}
+.brand{font-weight:600;color:var(--ink)}
+.save{font-size:14px;color:var(--mute)}
+.save.bad{color:var(--red);font-weight:600}
+.wrap{display:grid;grid-template-columns:220px minmax(0,740px);gap:56px;max-width:1080px;margin:0 auto;padding:44px 28px 120px}
+nav{position:sticky;top:100px;align-self:start}
+nav button{display:flex;gap:12px;align-items:center;width:100%;padding:10px 0;border:0;background:none;text-align:left;color:var(--mute)}
+nav button[aria-current]{color:var(--ink);font-weight:600}
+nav i{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--field);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600}
+nav [aria-current] i{background:var(--sage);border-color:var(--sage);color:#fff}
+nav .done i{background:var(--sage-l);border-color:var(--sage);color:var(--sage)}
+h1{font:600 42px/1.12 'Cormorant Garamond',Georgia,serif;color:var(--ink);margin-bottom:10px;text-wrap:balance}
+.lead{max-width:60ch;margin-bottom:30px}
+h2{font-size:18px;font-weight:600;color:var(--ink);margin:36px 0 4px}
+h2+.hint{margin-bottom:14px}
+.hint{font-size:14.5px;color:var(--mute);max-width:62ch}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.f{display:block;min-width:0}
+.f>span{display:block;font-weight:500;color:var(--ink);margin-bottom:6px}
+.f em{font-style:normal;font-weight:400;color:var(--mute);font-size:14px}
+input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),select,textarea{width:100%;padding:11px 12px;border:1px solid var(--field);border-radius:6px;background:#fff;min-height:46px}
+textarea{min-height:76px;resize:vertical;line-height:1.5}
+input[type=color]{width:64px;height:46px;border:1px solid var(--field);border-radius:6px;background:#fff;padding:4px}
+.need{border-color:var(--red)!important;background:var(--red-l)!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.chips span{display:block;padding:10px 16px;border:1px solid var(--field);border-radius:6px;background:#fff}
+.chips input:checked+span{background:var(--sage);border-color:var(--sage);color:#fff}
+.chips input:focus-visible+span{outline:3px solid #9db183;outline-offset:2px}
+.btn{padding:13px 24px;border-radius:6px;border:1px solid var(--sage);background:var(--sage);color:#fff;font-weight:600}
+.btn:hover{background:var(--sage-d)}
+.btn.o{background:none;color:var(--sage)}
+.btn.o:hover{background:var(--sage-l)}
+.btn[disabled]{opacity:.55;cursor:default}
+.link{border:0;background:none;color:var(--sage);font-weight:600;padding:8px 0;text-align:left}
+.link:hover{text-decoration:underline}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.demo{margin-top:18px;border-radius:12px;overflow:hidden;border:1px solid var(--line);max-width:360px}
+.demo header{padding:14px 16px;font-weight:600;display:flex;gap:10px;align-items:center}
+.demo img{height:26px;max-width:90px;object-fit:contain}
+.demo div{padding:18px 16px 20px}
+.demo p{padding:12px 14px;border-radius:10px;font-size:14.5px;max-width:88%}
+.demo b{display:block;margin:12px 0 0 auto;width:max-content;padding:9px 14px;border-radius:10px;font-weight:500;font-size:14.5px}
+.drop{display:block;position:relative;border:1.5px dashed var(--field);border-radius:10px;padding:34px 24px;text-align:center;background:#fff}
+.drop.on,.drop:hover{border-color:var(--sage);background:var(--sage-l)}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop strong{display:block;font-size:18px;color:var(--ink);margin-bottom:4px}
+.note{padding:14px 16px;border-radius:8px;background:var(--band);margin-top:18px}
+.note.warn{background:var(--amber-l);color:var(--amber)}
+.note.bad{background:var(--red-l);color:var(--red)}
+.note textarea{color:var(--ink)}.note .f>span{color:inherit}
+.note ul{margin:6px 0 0 20px}
+.note li{margin-top:4px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--sage);transition:width .4s}
+.pack{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:14px}
+.pack>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px}
+.pack>summary::-webkit-details-marker{display:none}
+.pack>summary b{color:var(--ink);font-weight:600;flex:1;min-width:0;overflow-wrap:anywhere}
+.tag{font-size:13px;color:var(--mute);white-space:nowrap}
+.tag.y{color:var(--sage);font-weight:600}.tag.a{color:var(--amber);font-weight:600}
+.in{padding:2px 18px 18px;border-top:1px solid var(--line)}
+.in .f{margin-top:14px}
+.p{display:grid;grid-template-columns:1.3fr 1.2fr 112px 128px 84px 40px;gap:8px;margin-top:8px;align-items:start}
+.p.x{grid-template-columns:minmax(0,1.6fr) 112px minmax(0,1fr) 40px}
+.p input,.p select{padding:9px 10px;min-height:42px;font-size:15px}
+.p.h{margin-top:16px;font-size:13px;color:var(--mute)}
+.amt{position:relative}.amt::before{content:'$';position:absolute;left:10px;top:9px;color:var(--mute);font-size:15px}
+.amt input{padding-left:22px!important;font-variant-numeric:tabular-nums}
+.look input{background:var(--amber-l)!important;border-color:var(--amber)!important}
+.why{grid-column:1/-1;font-size:14px;color:var(--amber)}
+.del{border:0;background:none;width:40px;height:42px;border-radius:6px;font-size:20px;color:var(--mute)}
+.del:hover{background:var(--red-l);color:var(--red)}
+.tick{display:flex;gap:10px;align-items:flex-start;margin-top:16px;color:var(--ink);font-weight:500}
+.tick input{width:22px;height:22px;flex:none;accent-color:var(--sage);margin-top:1px}
+.q{padding:20px 0;border-bottom:1px solid var(--line)}
+.q label{font-weight:600;color:var(--ink);display:block}
+.q .hint{margin:2px 0 8px}
+.from{font-size:14px;color:var(--sage);margin-top:6px;font-weight:500}
+.sum{border-top:1px solid var(--line)}
+.sum div{display:grid;grid-template-columns:190px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.sum dt{color:var(--mute)}.sum dd{color:var(--ink);overflow-wrap:anywhere}
+.center{max-width:560px;margin:14vh auto;padding:0 28px;text-align:center}
+.center .lead{margin:0 auto 26px}
+@media(max-width:860px){
+ .top{padding:14px 18px}.wrap{display:block;padding:20px 18px 90px}
+ nav{position:static;display:flex;gap:6px;margin-bottom:26px}
+ nav button{flex:1;padding:0;height:36px;display:block}
+ nav i{width:100%;height:6px;border-radius:3px;border:0;background:var(--line);font-size:0}
+ nav .done i{background:#a9b995}nav [aria-current] i{background:var(--sage)!important}
+ nav span{display:none}
+ h1{font-size:34px}.row{grid-template-columns:1fr;gap:16px}
+ .p{grid-template-columns:1fr 1fr;padding:12px 0;border-top:1px solid var(--line)}.p.h{display:none}
+ .p.x{grid-template-columns:1fr 1fr}
+ .p .del{justify-self:end}
+ .sum div{grid-template-columns:1fr;gap:2px}
+ input,select,textarea{font-size:16px!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="center"><p>Opening your page…</p></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function(){
+'use strict';
+var API='https://zentrust.app.n8n.cloud/webhook/venue-setup-test';
+var token=(location.hash.match(/[A-Za-z0-9]{32}/)||[''])[0];
+var app=document.getElementById('app'),A=null,step=0,status='open',reading='',readErr='',venue='',timer=null,saving=false,dirty=false,prep=null,poll=null,showNeeds=false,openPacks={};
+var STEPS=['Your business','Visits','Prices and menus','Common questions','Check and send'];
+var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var UNITS=['total','per person','per hour','per table','per item','other'];
+var QS=[
+['deposit','How much is the deposit, and is it refundable?'],
+['payments','How do payments work after the deposit?'],
+['cancel','What happens if a couple cancels or changes their date?'],
+['tasting','Do you offer tastings, and is there a charge?'],
+['diets','Can you handle gluten free, dairy free, vegan, kosher or halal?','Ava never promises a meal is free of an allergen. She sends allergy questions to your team.'],
+['alcohol','Can guests bring their own alcohol?'],
+['vendors','Can couples bring their own caterer, DJ or other vendors?','','venue'],
+['rain','What is the plan if it rains?','','venue'],
+['parking','Where do guests park, and is it free?','','venue'],
+['access','Is it wheelchair accessible?','','venue'],
+['capacity','What is the most guests you can host, seated and standing?','','venue'],
+['hours','How many hours are included, and when must the event end?'],
+['decor','What are your rules on decorations, candles or confetti?','','venue'],
+['travel','How far do you travel, and is there a fee?','','caterer'],
+['minimum','Is there a minimum number of guests or a minimum spend?'],
+['staffing','Are servers, setup and cleanup included?','','caterer'],
+['discounts','Any discounts, such as weekday, off season or military?'],
+['other_events','What events do you host besides weddings?']
+];
+function e(x){return String(x===undefined||x===null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function blank(){return{basics:{kind:'venue',accent:'#4d5c3e',mode:'light'},tours:{label:'Tour',days:[],start:'09:00',end:'17:00',length:'60',notice:'1'},prices:null,qa:{},more:[],step:0}}
+function get(p){return p.split('.').reduce(function(o,k){return o==null?o:o[k]},A)}
+function set(p,v){var k=p.split('.'),l=k.pop(),o=k.reduce(function(o,x){if(o[x]==null)o[x]={};return o[x]},A);o[l]=v;touch()}
+function call(o){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({token:token},o))}).then(function(r){if(!r.ok)throw Error('http');return r.json()})}
+function touch(){dirty=true;clearTimeout(timer);timer=setTimeout(flush,1200);say('Saving…')}
+function say(t,bad){var s=document.getElementById('save');if(s){s.textContent=t;s.className='save'+(bad?' bad':'')}}
+function flush(){clearTimeout(timer);if(!dirty)return Promise.resolve(true);if(saving)return new Promise(function(r){setTimeout(function(){flush().then(r)},300)});
+ saving=true;dirty=false;return call({action:'save',answers:A}).then(function(j){saving=false;if(!j.ok)throw Error(j.error);if(!dirty)say('All changes saved');return true}).catch(function(x){saving=false;dirty=true;
+  if(x.message==='submitted'){dirty=false;status='submitted';draw();return false}
+  if(x.message==='too_big'){say('Not saved. The logo may be too large.',1);return false}
+  say('Not saved. Trying again…',1);timer=setTimeout(flush,5000);return false})}
+window.addEventListener('beforeunload',function(ev){if(dirty||saving){ev.preventDefault();ev.returnValue=''}});
+
+function inp(path,label,o){o=o||{};var v=get(path);return'<label class="f"><span>'+label+(o.opt?' <em>(optional)</em>':'')+'</span>'+(o.area?'<textarea data-p="'+path+'" placeholder="'+e(o.ph)+'">'+e(v)+'</textarea>':'<input data-p="'+path+'" type="'+(o.type||'text')+'" value="'+e(v)+'" placeholder="'+e(o.ph)+'"'+(o.auto?' autocomplete="'+o.auto+'"':'')+(showNeeds&&o.need&&!String(v||'').trim()?' class="need"':'')+'>')+(o.hint?'<span class="hint" style="font-weight:400;margin:6px 0 0">'+o.hint+'</span>':'')+'</label>'}
+function sel(path,label,opts){var v=String(get(path));return'<label class="f"><span>'+label+'</span><select data-p="'+path+'">'+opts.map(function(x){return'<option value="'+e(x[0])+'"'+(String(x[0])===v?' selected':'')+'>'+e(x[1])+'</option>'}).join('')+'</select></label>'}
+function radio(path,opts,re){var v=get(path);return'<div class="chips">'+opts.map(function(x){return'<label><input type="radio" name="'+path+'" data-p="'+path+'"'+(re?' data-re="1"':'')+' value="'+x[0]+'"'+(v===x[0]?' checked':'')+'><span>'+x[1]+'</span></label>'}).join('')+'</div>'}
+function times(){var o=[];for(var h=7;h<=21;h++)['00','30'].forEach(function(m){var t=(h<10?'0':'')+h+':'+m;o.push([t,((h+11)%12+1)+':'+m+(h<12?' AM':' PM')])});return o}
+function caterer(){return A.basics.kind==='caterer'}
+function lum(h){var n=parseInt(String(h).slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))}
+
+function sBusiness(){var b=A.basics,dark=b.mode==='dark',ac=/^#[0-9a-f]{6}$/i.test(b.accent)?b.accent:'#4d5c3e',on=lum(ac)>150?'#1c1a16':'#fff';
+return'<h1>Tell us about your business</h1><p class="lead">This takes about 15 minutes. Everything saves as you go, so you can close this page and come back with the same link.</p>'
++'<h2 style="margin-top:0">What do you run?</h2>'+radio('basics.kind',[['venue','A venue'],['caterer','A catering company'],['both','Both']],1)
++'<div class="row">'+inp('basics.name','Business name',{need:1,auto:'organization'})+inp('basics.website','Website',{ph:'yourvenue.com',need:1,auto:'url'})+'</div>'
++'<div class="row" style="grid-template-columns:1fr">'+inp('basics.address','Address',{auto:'street-address',hint:'Ava gives this to guests who ask for directions.'})+'</div>'
++'<h2>Who should we talk to?</h2><p class="hint">For setup questions. Guests never see this.</p><div class="row">'+inp('basics.contact_name','Your name',{need:1,auto:'name'})+inp('basics.contact_phone','Your phone',{type:'tel',auto:'tel'})+'</div>'
++'<h2>Where should new inquiries go?</h2><p class="hint">Your team gets an email for every new guest and every booking.</p><div class="row">'+inp('basics.staff_email','Email for inquiries',{type:'email',need:1})+inp('basics.staff_phone','Office phone',{type:'tel',hint:'The website chat never gives this out.'})+'</div>'
++'<h2>How should the chat look?</h2><div class="row"><label class="f"><span>Your main color</span><input type="color" data-p="basics.accent" data-look="1" value="'+ac+'"></label><div class="f"><span>Background</span>'+radio('basics.mode',[['light','Light'],['dark','Dark']],1)+'</div></div>'
++'<div class="row"><div class="f"><span>Logo <em>(optional)</em></span><label class="btn o" style="display:inline-block;position:relative;overflow:hidden">'+(b.logo?'Change logo':'Choose a file')+'<input type="file" accept="image/*" data-logo="1" aria-label="Logo file" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>'+(b.logo?' <button class="link" data-a="nologo" style="margin-left:10px">Remove</button>':'')+'</div></div>'
++'<div class="demo" id="demo" aria-label="Preview of the chat" style="background:'+(dark?'#12161f':'#fff')+'"><header style="background:'+ac+';color:'+on+'">'+(b.logo?'<img alt="" src="'+e(b.logo)+'">':'')+'<span id="dn">'+e(b.name||'Your venue')+'</span></header><div><p style="background:'+(dark?'#1f2633':'#f3f1ec')+';color:'+(dark?'#eef0f3':'#2a2620')+'">Hi! I\'m Ava, the AI concierge for <span id="dm">'+e(b.name||'your venue')+'</span>. How can I help?</p><b style="background:'+ac+';color:'+on+'">Do you have Saturdays in June?</b></div></div>'}
+
+function sVisits(){var t=A.tours;
+return'<h1>When can couples visit?</h1><p class="lead">Ava only offers times inside these hours that are free on your calendar. To close a day later, your team just blocks it on the calendar.</p>'
++'<h2 style="margin-top:0">What do couples book with you?</h2>'+radio('tours.label',[['Tour','A tour'],['Tasting','A tasting'],['Consultation','A consultation']])
++'<h2>Which days?</h2>'+(showNeeds&&!t.days.length?'<div class="note bad">Choose at least one day.</div>':'')+'<div class="chips">'+DAYS.map(function(d,i){return'<label><input type="checkbox" data-day="'+i+'"'+(t.days.indexOf(i)>=0?' checked':'')+'><span>'+d+'</span></label>'}).join('')+'</div>'
++'<div class="row">'+sel('tours.start','First visit can start at',times())+sel('tours.end','Last visit must end by',times())+'</div>'
++(t.end<=t.start?'<div class="note bad">The end time must be later than the start time.</div>':'')
++'<div class="row">'+sel('tours.length','How long is one visit?',[['30','30 minutes'],['45','45 minutes'],['60','1 hour'],['90','1 hour 30 minutes'],['120','2 hours']])+sel('tours.notice','How much notice do you need?',[['0','Same day is fine'],['1','1 day'],['2','2 days'],['3','3 days'],['4','4 days'],['7','1 week']])+'</div>'
++'<div class="row" style="grid-template-columns:1fr">'+inp('tours.notes','Anything a guest should know before visiting?',{area:1,opt:1,ph:'For example: use the side entrance, families welcome'})+inp('tours.closed','Days you are always closed',{area:1,opt:1,ph:'For example: Thanksgiving, Christmas Eve, New Year\'s Day'})+'</div>'}
+
+var WHY={elsewhere:'We found this number on a different page. Please check it.',missing:'We could not match this number to the brochure text. Please check it.',picture:'We read this from a picture. Please check it.'};
+function amt(p,v,c){return'<div class="amt'+(c&&c!=='ok'?' look':'')+'"><input inputmode="decimal" aria-label="Price" data-p="'+p+'" data-n="1" value="'+(v==null?'':e(v))+'"></div>'}
+function priceRows(base,list){return(list.length?'<div class="p h"><span>When</span><span>Option</span><span>Price</span><span>Price is</span><span>Guests</span><span></span></div>':'')+list.map(function(x,i){var p=base+'.'+i;return'<div class="p"><input aria-label="When" data-p="'+p+'.when" value="'+e(x.when)+'" placeholder="Saturday"><input aria-label="Option" data-p="'+p+'.option" value="'+e(x.option)+'" placeholder="Option">'+amt(p+'.amount',x.amount,x.check)+'<select aria-label="Price is" data-p="'+p+'.unit">'+UNITS.map(function(u){return'<option'+(u===x.unit?' selected':'')+'>'+u+'</option>'}).join('')+'</select><input aria-label="Guests covered" inputmode="numeric" data-p="'+p+'.guests" data-n="1" value="'+(x.guests==null?'':e(x.guests))+'"><button class="del" data-del="'+base+'" data-i="'+i+'" aria-label="Remove this price">×</button>'+(WHY[x.check]?'<span class="why">'+WHY[x.check]+'</span>':'')+'</div>'}).join('')+'<button class="link" data-add="'+base+'">+ Add a price</button>'}
+function off(list,k){return list.filter(function(x){return x[k||'check']&&x[k||'check']!=='ok'}).length}
+function pack(id,title,o,body){var n=o.off||0;return'<details class="pack" data-k="'+id+'"'+(openPacks[id]?' open':'')+'><summary><b>'+e(title||'Untitled')+'</b>'+(o.page?'<span class="tag">page '+o.page+'</span>':'')+(o.ok?'<span class="tag y">✓ Checked</span>':n?'<span class="tag a">'+n+' to check</span>':'<span class="tag">Not checked</span>')+'</summary><div class="in">'+body+'<label class="tick"><input type="checkbox" data-ok="'+id+'"'+(o.ok?' checked':'')+'>I checked these and they are right</label></div></details>'}
+function lines(p,v,l){return'<label class="f"><span>'+l+' <em>(one per line)</em></span><textarea data-lines="'+p+'" rows="'+Math.min(10,Math.max(3,(v||[]).length+1))+'">'+e((v||[]).join('\n'))+'</textarea></label>'}
+function groups(){var P=A.prices,g=[];P.packages.forEach(function(x,i){g.push(['packages.'+i,x])});P.spaces.forEach(function(x,i){g.push(['spaces.'+i,x])});P.menus.forEach(function(x,i){g.push(['menus.'+i,x])});if(P.shared_includes.length)g.push(['shared',P.sharedBox]);if(P.extras.length)g.push(['extras',P.extrasBox]);if(P.fees.length)g.push(['fees',P.feesBox]);return g}
+function sPrices(){var P=A.prices,h='<h1>Your prices and menus</h1><p class="lead">Upload your brochure and we will fill this in for you. Then you check it. Ava never quotes a price you have not checked.</p>';
+if(prep||reading==='working'){var w=prep?prep:{t:'Reading your brochure',s:'This usually takes one to two minutes. You can go on to the next step while we work.',w:70};return h+'<div class="note" role="status"><strong>'+w.t+'</strong><br>'+w.s+'<div class="bar"><i style="width:'+w.w+'%"></i></div></div>'}
+var up='<label class="drop" id="drop"><strong>'+(P?'Upload a different brochure':'Choose your brochure')+'</strong>PDF or photos, up to 20 pages. You can pick several files.<input type="file" id="files" multiple accept="application/pdf,image/*"></label><p class="hint" style="margin-top:10px">We use OpenAI to read it. Please do not upload contracts or anything with guest details.</p>';
+if(readErr)h+='<div class="note bad" style="margin:0 0 18px">'+e(readErr)+'</div>';
+if(!P)return h+up+'<p style="margin-top:22px">No brochure? <button class="link" data-a="byhand">Type your prices in instead</button></p>';
+if(P.questions&&P.questions.length)h+='<div class="note warn"><strong>Please clear these up</strong><ul>'+P.questions.map(function(q){return'<li>'+e(q.issue)+(q.page?' (page '+q.page+')':'')+'</li>'}).join('')+'</ul><label class="f" style="margin-top:12px"><span>Your answer</span><textarea data-p="prices.cleared" placeholder="For example: the service charge is 20%">'+e(P.cleared)+'</textarea></label></div>';
+if(P.stats)h+='<p class="note">We found '+P.stats.prices+' prices on '+P.stats.pages+' pages. '+(P.stats.matched===P.stats.prices?'Each one matches a number printed on its page. Please still check that it sits with the right day and package.':P.stats.matched+' match a number printed on their page. The rest are marked for you to look at.')+'</p>';
+h+='<h2>Packages</h2>'+P.packages.map(function(x,i){var b='prices.packages.'+i;return pack('packages.'+i,x.name,{page:x.page,ok:x.ok,off:off(x.prices)},'<label class="f"><span>Package name</span><input data-p="'+b+'.name" value="'+e(x.name)+'"></label>'+priceRows(b+'.prices',x.prices)+lines(b+'.includes',x.includes,'What it includes')+'<label class="f"><span>Notes <em>(optional)</em></span><input data-p="'+b+'.notes" value="'+e(x.notes)+'"></label><button class="link" style="color:var(--red)" data-del="prices.packages" data-i="'+i+'">Remove this package</button>')}).join('')+'<button class="link" data-new="packages">+ Add a package</button>';
+if(P.shared_includes.length)h+=pack('shared','Included in every package',{ok:P.sharedBox.ok},lines('prices.shared_includes',P.shared_includes,'Included'));
+h+='<h2>'+(caterer()?'Event spaces':'Rooms and spaces')+'</h2>'+P.spaces.map(function(x,i){var b='prices.spaces.'+i;return pack('spaces.'+i,x.name,{page:x.page,ok:x.ok,off:off(x.prices)},'<div class="row"><label class="f"><span>Name</span><input data-p="'+b+'.name" value="'+e(x.name)+'"></label><label class="f"><span>Most guests</span><input inputmode="numeric" data-n="1" data-p="'+b+'.capacity" value="'+e(x.capacity)+'"></label></div><label class="f"><span>Description</span><textarea data-p="'+b+'.description">'+e(x.description)+'</textarea></label>'+priceRows(b+'.prices',x.prices)+'<button class="link" style="color:var(--red)" data-del="prices.spaces" data-i="'+i+'">Remove this space</button>')}).join('')+'<button class="link" data-new="spaces">+ Add a space</button>';
+h+='<h2>Menus</h2>'+P.menus.map(function(m,i){var b='prices.menus.'+i;return pack('menus.'+i,m.category+' ('+m.items.length+')',{page:m.page,ok:m.ok,off:off(m.items,'check')},'<label class="f"><span>Group name</span><input data-p="'+b+'.category" value="'+e(m.category)+'"></label><div class="p x h"><span>Item</span><span>Price</span><span>Price is</span><span></span></div>'+m.items.map(function(x,j){var q=b+'.items.'+j;return'<div class="p x"><input aria-label="Item" data-p="'+q+'.name" value="'+e(x.name)+'">'+amt(q+'.amount',x.amount,x.check)+'<input aria-label="Price is" data-p="'+q+'.unit" value="'+e(x.unit)+'" placeholder="Included"><button class="del" data-del="'+b+'.items" data-i="'+j+'" aria-label="Remove this item">×</button>'+(x.details?'<span class="hint" style="grid-column:1/-1;margin-top:-4px">'+e(x.details)+'</span>':'')+(WHY[x.check]?'<span class="why">'+WHY[x.check]+'</span>':'')+'</div>'}).join('')+'<button class="link" data-add="'+b+'.items">+ Add an item</button><br><button class="link" style="color:var(--red)" data-del="prices.menus" data-i="'+i+'">Remove this group</button>')}).join('')+'<button class="link" data-new="menus">+ Add a menu group</button>';
+h+='<h2>Extras and fees</h2>';
+if(P.extras.length)h+=pack('extras','Optional extras ('+P.extras.length+')',{ok:P.extrasBox.ok,off:off(P.extras)},P.extras.map(function(x,i){var b='prices.extras.'+i;return'<div class="p x"><input aria-label="Extra" data-p="'+b+'.name" value="'+e(x.name)+'">'+amt(b+'.amount',x.amount,x.check)+'<input aria-label="Price is" data-p="'+b+'.unit" value="'+e(x.unit)+'" placeholder="per table"><button class="del" data-del="prices.extras" data-i="'+i+'" aria-label="Remove this extra">×</button>'+(x.notes?'<span class="hint" style="grid-column:1/-1;margin-top:-4px">'+e(x.notes)+'</span>':'')+(WHY[x.check]?'<span class="why">'+WHY[x.check]+'</span>':'')+'</div>'}).join(''));
+h+='<button class="link" data-new="extras">+ Add an extra</button>';
+if(P.fees.length)h+=pack('fees','Fees, tax and minimums ('+P.fees.length+')',{ok:P.feesBox.ok,off:off(P.fees)},P.fees.map(function(x,i){var b='prices.fees.'+i;return'<div class="p x" style="grid-template-columns:minmax(0,1.6fr) 100px 100px 40px"><input aria-label="Fee" data-p="'+b+'.name" value="'+e(x.name)+'"><div class="'+(x.percent!=null&&x.check&&x.check!=='ok'?'look':'')+'"><input aria-label="Percent" inputmode="decimal" data-n="1" data-p="'+b+'.percent" value="'+(x.percent==null?'':e(x.percent))+'" placeholder="%"></div>'+amt(b+'.amount',x.amount,x.percent==null?x.check:'')+'<button class="del" data-del="prices.fees" data-i="'+i+'" aria-label="Remove this fee">×</button><input aria-label="Details" style="grid-column:1/-1" data-p="'+b+'.details" value="'+e(x.details)+'" placeholder="Details">'+(WHY[x.check]?'<span class="why">'+WHY[x.check]+'</span>':'')+'</div>'}).join(''));
+h+='<br><button class="link" data-new="fees">+ Add a fee</button>';
+return h+'<h2>Start over with another file?</h2><p class="hint" style="margin-bottom:12px">This replaces everything on this step.</p>'+up}
+
+function qs(){return QS.filter(function(q){return!q[3]||A.basics.kind==='both'||q[3]===A.basics.kind})}
+function sQuestions(){return'<h1>What do couples always ask?</h1><p class="lead">Answer the way you would on the phone. Leave one blank and Ava will say your team will follow up.</p>'
++(reading==='working'?'<div class="note" role="status" style="margin-bottom:10px">We are still reading your brochure. Answers we find there will show up here.</div>':'')
++qs().map(function(q){var v=A.qa[q[0]]||{};return'<div class="q"><label for="q-'+q[0]+'">'+q[1]+'</label>'+(q[2]?'<p class="hint">'+q[2]+'</p>':'')+'<textarea id="q-'+q[0]+'" data-qa="'+q[0]+'" style="margin-top:8px">'+e(v.text)+'</textarea>'+(v.page&&v.text?'<p class="from">From your brochure, page '+v.page+'. Change it if it is not right.</p>':'')+'</div>'}).join('')
++'<h2>Anything else guests ask a lot?</h2>'+A.more.map(function(m,i){return'<div class="q"><label class="f"><span>Question</span><input data-p="more.'+i+'.q" value="'+e(m.q)+'"></label><label class="f" style="margin-top:10px"><span>Answer</span><textarea data-p="more.'+i+'.a">'+e(m.a)+'</textarea></label><button class="link" style="color:var(--red)" data-del="more" data-i="'+i+'">Remove</button></div>'}).join('')+'<button class="link" data-new="more">+ Add a question</button>'}
+
+function needs(){var b=A.basics,t=A.tours,n=[];
+if(!String(b.name||'').trim())n.push([0,'Business name']);if(!String(b.website||'').trim())n.push([0,'Website']);if(!String(b.contact_name||'').trim())n.push([0,'Your name']);
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(b.staff_email||'').trim()))n.push([0,'A valid email for inquiries']);
+if(!t.days.length)n.push([1,'The days couples can visit']);if(t.end<=t.start)n.push([1,'Visit hours that end after they start']);
+if(reading==='working'||prep)n.push([2,'Wait for the brochure to finish']);else if(!A.prices)n.push([2,'Your prices, or a brochure']);
+else{var left=groups().filter(function(g){return!g[1].ok}).length;if(!groups().length)n.push([2,'At least one package or menu']);else if(left)n.push([2,left+(left===1?' price section':' price sections')+' to check']);if(A.prices.questions&&A.prices.questions.length&&!String(A.prices.cleared||'').trim())n.push([2,'An answer to the questions about your brochure'])}
+return n}
+function many(n,w){return n+' '+w+(n===1?'':'s')}
+function hour(t){var x=times().filter(function(y){return y[0]===t})[0];return x?x[1]:t}
+function sSend(){var b=A.basics,t=A.tours,n=needs(),un=qs().filter(function(q){return!String((A.qa[q[0]]||{}).text||'').trim()});
+return'<h1>Check and send</h1><p class="lead">We build a private preview from this. You try Ava there before anything goes on your website.</p>'
++(n.length?'<div class="note bad" style="margin-bottom:24px"><strong>Still needed</strong><ul>'+n.map(function(x){return'<li><button class="link" style="padding:2px 0;color:inherit;text-decoration:underline" data-go="'+x[0]+'">'+e(x[1])+'</button></li>'}).join('')+'</ul></div>':'')
++'<dl class="sum">'+[['Business',b.name],['Website',b.website],['Inquiries go to',b.staff_email],[t.label+'s',t.days.length?t.days.map(function(d){return DAYS[d]}).join(', ')+', '+hour(t.start)+' to '+hour(t.end):''],['Prices',A.prices?many(A.prices.packages.length,'package')+', '+many(A.prices.spaces.length,'space')+', '+many(A.prices.extras.length,'extra'):''],['Questions answered',qs().length-un.length+' of '+qs().length]].map(function(r){return'<div><dt>'+e(r[0])+'</dt><dd>'+(e(r[1])||'Not filled in')+'</dd></div>'}).join('')+'</dl>'
++(un.length?'<div class="note"><strong>Ava will send these questions to your team</strong><ul>'+un.map(function(q){return'<li>'+e(q[1])+'</li>'}).join('')+'</ul><button class="link" data-go="3">Answer some now</button></div>':'')
++'<label class="tick" style="margin-top:28px"><input type="checkbox" data-p="agree"'+(A.agree?' checked':'')+' data-re="1">I am allowed to share this information, and the prices above are correct.</label>'
++(readErr?'<div class="note bad">'+e(readErr)+'</div>':'')}
+
+function draw(keep){
+ if(status==='submitted'){app.innerHTML='<div class="center"><h1>Thank you. We have everything.</h1><p class="lead">We will build your private preview and send it to you to try. Nothing goes on your website until you say so.</p><button class="btn o" data-a="reopen">Make a change</button></div>';return}
+ var y=scrollY,n=needs();
+ app.innerHTML='<div class="top"><span class="brand">Avalon Concierge</span><span class="save" id="save" role="status">'+(dirty||saving?'Saving…':'All changes saved')+'</span></div><div class="wrap"><nav aria-label="Steps">'+STEPS.map(function(s,i){var done=i<4&&i<(A.seen||0)&&!n.some(function(x){return x[0]===i});return'<button data-go="'+i+'"'+(i===step?' aria-current="step"':'')+(done?' class="done"':'')+' aria-label="Step '+(i+1)+': '+s+(done?', done':'')+'"><i>'+(done&&i!==step?'✓':i+1)+'</i><span>'+s+'</span></button>'}).join('')+'</nav><main>'+[sBusiness,sVisits,sPrices,sQuestions,sSend][step]()+'<div class="foot">'+(step?'<button class="btn o" data-go="'+(step-1)+'">Back</button>':'<span></span>')+(step<4?'<button class="btn" data-go="'+(step+1)+'">Continue</button>':'<button class="btn" data-a="send"'+(n.length||!A.agree?' disabled':'')+'>Send to Avalon</button>')+'</div></main></div>';
+ var d=document.getElementById('drop');if(d){['dragover','dragenter'].forEach(function(v){d.addEventListener(v,function(){d.classList.add('on')})});['dragleave','drop'].forEach(function(v){d.addEventListener(v,function(){d.classList.remove('on')})})}
+ scrollTo(0,keep?y:0)}
+function go(i){step=i;A.step=i;A.seen=Math.max(A.seen||0,i);showNeeds=(A.seen||0)>=4;readErr=i===2?readErr:'';touch();draw();var h=document.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});h.style.outline='none'}}
+function unok(path){var m=path.match(/^prices\.(packages|spaces|menus)\.(\d+)/);if(!A.prices)return;if(m)A.prices[m[1]][m[2]].ok=false;else if(/^prices\.extras/.test(path))A.prices.extrasBox.ok=false;else if(/^prices\.fees/.test(path))A.prices.feesBox.ok=false;else if(/^prices\.shared/.test(path))A.prices.sharedBox.ok=false;else return;
+ var id=m?m[1]+'.'+m[2]:/extras/.test(path)?'extras':/fees/.test(path)?'fees':'shared',k=document.querySelector('[data-ok="'+id+'"]');if(k)k.checked=false}
+
+app.addEventListener('input',function(ev){var t=ev.target,p=t.dataset.p;
+ if(t.type==='file'||t.type==='checkbox'||t.type==='radio')return;
+ if(p){var v=t.value;if(t.dataset.n){v=v.replace(/[$,\s]/g,'');v=v===''||isNaN(Number(v))?null:Number(v)}set(p,v);if(/\.(amount|percent)$/.test(p)){var o=get(p.replace(/\.\w+$/,''));delete o.check}unok(p);
+  if(p==='basics.name'){document.getElementById('dn').textContent=v||'Your venue';document.getElementById('dm').textContent=v||'your venue'}}
+ else if(t.dataset.lines){set(t.dataset.lines,t.value.split('\n').map(function(x){return x.trim()}).filter(Boolean));unok(t.dataset.lines)}
+ else if(t.dataset.qa){A.qa[t.dataset.qa]={text:t.value,page:(A.qa[t.dataset.qa]||{}).page,edited:true};touch()}});
+app.addEventListener('change',function(ev){var t=ev.target,d=t.dataset;
+ if(t.id==='files'){if(t.files.length)upload([].slice.call(t.files));return}
+ if(d.logo){if(t.files[0])logo(t.files[0]);return}
+ if(d.day!==undefined){var i=Number(d.day),l=A.tours.days.filter(function(x){return x!==i});if(t.checked)l.push(i);set('tours.days',l.sort());return}
+ if(d.ok){var o=d.ok==='shared'?A.prices.sharedBox:d.ok==='extras'?A.prices.extrasBox:d.ok==='fees'?A.prices.feesBox:d.ok.split('.').reduce(function(o,k){return o[k]},A.prices);o.ok=t.checked;if(t.checked){openPacks[d.ok]=false}touch();draw(1);return}
+ if(t.type==='radio'){set(d.p,t.value);if(d.re)draw(1);return}
+ if(t.type==='checkbox'&&d.p){set(d.p,t.checked);if(d.re)draw(1);return}
+ if(d.look||/^tours\.(start|end)$/.test(d.p||''))draw(1)});
+app.addEventListener('toggle',function(ev){if(ev.target.dataset&&ev.target.dataset.k)openPacks[ev.target.dataset.k]=ev.target.open},true);
+app.addEventListener('click',function(ev){var t=ev.target.closest('button');if(!t)return;var d=t.dataset;
+ if(d.go!==undefined)return go(Number(d.go));
+ if(d.del){get(d.del).splice(Number(d.i),1);unok(d.del);openPacks=/^prices\.(packages|spaces|menus)$/.test(d.del)?{}:openPacks;touch();return draw(1)}
+ if(d.add){get(d.add).push(/items$/.test(d.add)?{name:'',details:null,amount:null,unit:''}:{when:'',option:'',amount:null,unit:'total',guests:null});unok(d.add);touch();return draw(1)}
+ if(d.new){var P=A.prices,o={packages:{name:'',prices:[{when:'',option:'',amount:null,unit:caterer()?'per person':'total',guests:null}],includes:[],notes:''},spaces:{name:'',capacity:null,description:'',prices:[]},menus:{category:'',items:[{name:'',details:null,amount:null,unit:''}]},extras:{name:'',amount:null,unit:'',notes:null},fees:{name:'',percent:null,amount:null,details:''},more:{q:'',a:''}}[d.new];
+  if(d.new==='more')A.more.push(o);else{P[d.new].push(o);if(d.new==='extras'){P.extrasBox.ok=false;openPacks.extras=true}else if(d.new==='fees'){P.feesBox.ok=false;openPacks.fees=true}else openPacks[d.new+'.'+(P[d.new].length-1)]=true}touch();return draw(1)}
+ if(d.a==='byhand'){A.prices=shape({packages:[],spaces:[],menus:[],extras:[],fees:[],shared_includes:[],questions:[]});touch();return draw(1)}
+ if(d.a==='nologo'){set('basics.logo','');return draw(1)}
+ if(d.a==='reopen'){t.disabled=true;return call({action:'reopen'}).then(function(j){if(j.ok){status='open';step=4;draw()}else t.disabled=false}).catch(function(){t.disabled=false})}
+ if(d.a==='send'){t.disabled=true;t.textContent='Sending…';clearTimeout(timer);var wait=function(){if(saving)return setTimeout(wait,200);dirty=false;call({action:'submit',answers:A}).then(function(j){if(!j.ok)throw 0;status='submitted';draw()}).catch(function(){dirty=true;readErr='That did not go through. Please check your connection and try again.';draw(1);readErr='';touch()})};wait()}});
+
+function shape(d){return{venue_name:d.venue_name,packages:d.packages||[],spaces:d.spaces||[],menus:d.menus||[],extras:d.extras||[],fees:d.fees||[],shared_includes:d.shared_includes||[],questions:d.questions||[],stats:d.stats||null,cleared:'',sharedBox:{ok:false},extrasBox:{ok:false},feesBox:{ok:false}}}
+function take(d){A.prices=shape(d);A.draftId=d.id;openPacks={};(d.answers||[]).forEach(function(x){var c=A.qa[x.topic];if(c&&c.edited)return;if(c&&c.page&&String(c.text).indexOf(x.answer)<0&&c.run===d.run)x.answer=c.text+' '+x.answer;A.qa[x.topic]={text:x.answer,page:x.page,run:d.run}});if(!A.basics.name&&d.venue_name)A.basics.name=d.venue_name;touch()}
+function watch(){clearTimeout(poll);poll=setTimeout(function(){call({action:'poll'}).then(function(j){if(!j.ok)throw 0;if(j.reading==='working')return watch();reading=j.reading;if(j.reading==='done'&&j.draft){j.draft.run=j.draft.id;take(j.draft)}else failed(j.reading_error);if(step===2||step===4)draw(1);else if(step===3&&!/TEXTAREA|INPUT/.test((document.activeElement||{}).tagName))draw(1)}).catch(watch)},4000)}
+function failed(x){reading='';readErr=x==='slow'?'Reading took too long. Please try again, or upload only the pages with prices.':'We could not read that file. Please try again, or type your prices in.'}
+function shrink(src,w,h,max){var s=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);return c}
+function jpg(c){var q=.78,u=c.toDataURL('image/jpeg',q);while(u.length>330000&&q>.35){q-=.1;u=c.toDataURL('image/jpeg',q)}return u}
+function img(f){return new Promise(function(ok,no){var r=new FileReader();r.onerror=no;r.onload=function(){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=r.result};r.readAsDataURL(f)})}
+function logo(f){img(f).then(function(i){var s=Math.min(1,320/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*s));c.height=Math.max(1,Math.round(i.height*s));c.getContext('2d').drawImage(i,0,0,c.width,c.height);set('basics.logo',c.toDataURL('image/png'));draw(1)}).catch(function(){alertNote('That logo could not be opened. Please use a PNG or JPG.')})}
+function alertNote(t){say(t,1)}
+function upload(files){var out=[];readErr='';prep={t:'Opening your file',s:'Getting the pages ready.',w:6};draw(1);
+ var chain=Promise.resolve();
+ files.forEach(function(f){chain=chain.then(function(){
+  if(/^image\//.test(f.type))return img(f).then(function(i){out.push({image:jpg(shrink(i,i.width,i.height,1700)),text:''})});
+  if(!/pdf/i.test(f.type+f.name))throw Error('type');
+  if(f.size>60e6)throw Error('size');
+  return f.arrayBuffer().then(function(b){return pdfjsLib.getDocument({data:b,isEvalSupported:false}).promise}).then(function(pdf){if(out.length+pdf.numPages>20)throw Error('pages');
+   var c=Promise.resolve();for(var n=1;n<=pdf.numPages;n++)(function(n){c=c.then(function(){return pdf.getPage(n)}).then(function(pg){var v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:1700/Math.max(v0.width,v0.height)}),cv=document.createElement('canvas');cv.width=v.width;cv.height=v.height;return pg.render({canvasContext:cv.getContext('2d'),viewport:v}).promise.then(function(){return pg.getTextContent()}).then(function(tc){var last=null,s='';tc.items.forEach(function(i){var y=Math.round(i.transform[5]);s+=(last!==null&&Math.abs(y-last)>3?'\n':s&&!/\s$/.test(s)?' ':'')+i.str;last=y});out.push({image:jpg(cv),text:s});prep.w=6+Math.round(44*n/pdf.numPages);prep.s='Page '+n+' of '+pdf.numPages+'.';if(step===2)draw(1)})})})(n);return c})})});
+ chain.then(function(){if(out.length>20)throw Error('pages');prep={t:'Sending your brochure',s:'Almost there.',w:55};if(step===2)draw(1);return call({action:'read',pages:out})}).then(function(j){prep=null;if(!j.ok)throw Error(j.error);reading='working';if(step===2)draw(1);watch()}).catch(function(x){prep=null;var m=x&&x.message;readErr=m==='pages'||m==='too_many_pages'?'That is more than 20 pages. Please upload only the pages with prices and menus.':m==='type'?'Please upload a PDF or photos. If you have a Word file, save it as a PDF first.':m==='size'||m==='too_big'?'That file is too large. Please upload only the pages with prices and menus.':m==='read_limit'?'This link has reached its limit for reading brochures. Please contact us.':m==='already_reading'?'We are still reading your last file. Please wait a minute.':x&&x.name==='PasswordException'?'That PDF has a password. Please remove it and try again.':'We could not open or send that file. Please try again.';if(step===2)draw(1)})}
+
+function dead(h,t){app.innerHTML='<div class="center"><h1>'+h+'</h1><p class="lead">'+t+'</p></div>'}
+if(!token)dead('This link is not complete','Please open the full link from our email.');
+else call({action:'load'}).then(function(j){if(!j.ok)return dead('This link does not work','Please ask us for a new one.');
+ venue=j.venue;status=j.status;A=Object.assign(blank(),j.answers||{});A.basics=Object.assign(blank().basics,A.basics);A.tours=Object.assign(blank().tours,A.tours);if(!A.basics.name&&venue)A.basics.name=venue;step=Math.min(4,A.step||0);showNeeds=(A.seen||0)>=4;reading=j.reading;
+ if(j.reading==='working')watch();else if(j.reading==='done'&&j.draft&&j.draft.id!==A.draftId){j.draft.run=j.draft.id;take(j.draft)}
+ draw()}).catch(function(){dead('We could not open your page','Please check your connection and refresh.')});
+})();
+</script>
+</body>
+</html>
