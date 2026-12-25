@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<title>Avalon Concierge demo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fafaf7;--band:#f0ede5;--ink:#2a2620;--body:#3d3a35;--mute:#746a59;--line:#e0dace;--field:#8f8674;--sage:#4d5c3e;--sage-d:#3c4930;--sage-l:#e9eee2;--red:#9c2f22}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/1.55 'DM Sans',-apple-system,'Segoe UI',sans-serif;color:var(--body);background:var(--paper);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #9db183;outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 32px;border-bottom:1px solid var(--line)}
+.top b{color:var(--ink);font-weight:600}.top span{font-size:14px;color:var(--mute)}
+.wrap{display:grid;grid-template-columns:minmax(340px,430px) minmax(0,1fr);gap:64px;max-width:1160px;margin:0 auto;padding:36px 32px 80px;align-items:start}
+h1{font:600 36px/1.12 'Cormorant Garamond',Georgia,serif;color:var(--ink);margin-bottom:6px}
+h2{font:600 27px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--ink);margin-bottom:4px}
+.sub{color:var(--mute);margin-bottom:18px;max-width:56ch}
+.chat{position:sticky;top:20px}
+iframe{display:block;width:100%;height:min(640px,calc(100vh - 200px));min-height:480px;border:0;border-radius:14px;box-shadow:0 18px 50px -22px rgba(42,38,32,.45);background:#fff}
+.link{border:0;background:none;color:var(--sage);font-weight:600;padding:10px 0}.link:hover{text-decoration:underline}
+.lead{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:44px}
+.lead header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.lead header strong{font-size:19px;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.st{flex:none;font-size:14px;font-weight:600;padding:5px 12px;border-radius:6px;background:var(--band);color:var(--mute)}
+.st.on{background:var(--sage-l);color:var(--sage)}.st.yes{background:var(--sage);color:#fff}
+dl{display:grid;grid-template-columns:1fr 1fr}
+dl div{padding:12px 20px;border-bottom:1px solid var(--line);min-width:0}
+dl div:nth-last-child(-n+1),dl div.last{border-bottom:0}
+dl .w{grid-column:1/-1}
+dt{font-size:14px;color:var(--mute)}dd{color:var(--ink);min-height:25px;overflow-wrap:anywhere}
+.new{animation:n 1.6s ease-out}@keyframes n{from{background:#d9e4cb}to{background:transparent}}
+ol{list-style:none;border-left:2px solid var(--line);margin:18px 0 24px 7px}
+li{position:relative;padding:0 0 18px 24px}li:last-child{padding-bottom:0}
+li::before{content:'';position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--field)}
+li.sent::before{background:var(--sage);border-color:var(--sage)}
+li b{display:block;color:var(--ink);font-weight:600}li span{font-size:15px}
+form{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;padding:20px;background:var(--band);border-radius:10px}
+label{flex:1 1 240px;font-weight:500;color:var(--ink)}
+input{display:block;width:100%;margin-top:6px;padding:11px 12px;min-height:46px;border:1px solid var(--field);border-radius:6px;background:#fff;font-size:16px}
+.btn{min-height:46px;padding:0 22px;border-radius:6px;border:0;background:var(--sage);color:#fff;font-weight:600}.btn:hover{background:var(--sage-d)}.btn[disabled]{opacity:.6;cursor:default}
+#msg{flex-basis:100%;font-weight:500;color:var(--sage)}#msg.bad{color:var(--red)}#msg:empty{display:none}
+.center{max-width:520px;margin:18vh auto;padding:0 24px;text-align:center}
+@media(max-width:900px){.top{padding:12px 18px}.wrap{display:block;padding:24px 18px 60px}.chat{position:static;margin-bottom:40px}iframe{height:560px}h1{font-size:31px}}
+@media(max-width:480px){dl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.new{animation:none}}
+</style>
+</head>
+<body>
+<div class="top"><b>Avalon Concierge</b><span>Live demo. Larkmere Hall is a made-up venue.</span></div>
+<div class="wrap" id="wrap">
+<section class="chat"><h1>What a couple sees</h1><p class="sub">Ask anything a couple would ask.</p><iframe id="chat" title="Chat with Ava"></iframe><button class="link" id="again">Start a new chat</button></section>
+<section>
+<h2>What your team sees</h2><p class="sub">This fills in while they chat. Nobody types it in.</p>
+<div class="lead" aria-live="polite"><header><strong id="nm">Waiting for a guest</strong><span class="st" id="st">No inquiry yet</span></header>
+<dl><div><dt>Email</dt><dd id="f-email"></dd></div><div><dt>Phone</dt><dd id="f-phone"></dd></div><div><dt>Wedding date</dt><dd id="f-event_date"></dd></div><div><dt>Guests</dt><dd id="f-guest_count"></dd></div><div class="w"><dt>Tour</dt><dd id="f-tour_date"></dd></div><div class="w last"><dt>Note from Ava</dt><dd id="f-staff_note"></dd></div></dl></div>
+<h2>What happens next, by itself</h2><p class="sub">Ava follows up until they visit, and after. These are the real emails.</p>
+<ol id="steps"><li><b>Right after booking</b><span>The couple gets a confirmation. Your team gets the details.</span></li><li><b>The day before</b><span>The couple gets a reminder.</span></li><li><b>The day after</b><span>Ava asks how the tour went.</span></li><li><b>A few days later</b><span>If they came, a thank you that invites questions.</span></li><li><b>If they missed it</b><span>A kind note to find a new time.</span></li></ol>
+<form id="send"><label>Send all six to my inbox<input type="email" id="to" required autocomplete="email" placeholder="you@yourvenue.com"></label><button class="btn" id="go">Send the samples</button><p id="msg" role="status"></p></form>
+</section></div>
+<script>
+(function(){
+'use strict';
+var API='https://zentrust.app.n8n.cloud/webhook/avalon-demo-test',W='https://raw.githubusercontent.com/zentrust-ai/zentrust-widget-cdn/1d6a72c/widget-v3.html';
+var code=(location.hash.match(/[A-Za-z0-9]{32}/)||[''])[0],$=function(i){return document.getElementById(i)},state={},typed=false,html='';
+if(!code){$('wrap').outerHTML='<div class="center"><h1>This demo link is not complete</h1><p>Please open the full link from Avalon.</p></div>';return}
+var Q='?'+new URLSearchParams({venue_id:'demo',venue:'Larkmere Hall',accent:'4d5c3e',accentHover:'3c4930',mode:'light',bg:'faf8f6',surface:'ffffff',headerBg:'4d5c3e',text:'3d3a35',textSec:'746a59',bookingLabel:'Tour',entityLabel:'venue',tourDays:'2,3,4,5,6',tourStartHour:10,tourEndHour:17});
+function start(){state={};show();if(html)$('chat').srcdoc=html}
+fetch(W).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
+ var add="CFG.url="+JSON.stringify(API)+";var _f=window.fetch;window.fetch=function(u,o){if(u===CFG.url&&o&&o.body){var b=JSON.parse(o.body);b.code="+JSON.stringify(code)+";o=Object.assign({},o,{body:JSON.stringify(b)});return _f(u,o).then(function(r){r.clone().json().then(function(j){if(j&&j.state)parent.postMessage({avalonDemo:j.state},'*')}).catch(function(){});return r})}return _f(u,o)};";
+ html=h.replace('window.location.search',function(){return JSON.stringify(Q)}).replace('</body>',function(){return '<script>'+add+'<\/script></body>'});start()}).catch(function(){$('chat').outerHTML='<p>The chat could not load. Please refresh the page.</p>'});
+window.addEventListener('message',function(ev){if(ev.source!==$('chat').contentWindow||!ev.data||typeof ev.data.avalonDemo!=='object'||!ev.data.avalonDemo)return;state=ev.data.avalonDemo;show()});
+function put(el,v){v=String(v||'');if(el.textContent!==v){el.textContent=v;if(v){var p=el.closest('div');p.classList.remove('new');void p.offsetWidth;p.classList.add('new')}}}
+function tel(p){p=String(p||'');return p.length===10?'('+p.slice(0,3)+') '+p.slice(3,6)+'-'+p.slice(6):p}
+function show(){var s=state,any=s.name||s.email||s.phone;$('nm').textContent=s.name||(any?'New guest':'Waiting for a guest');['email','event_date','guest_count','staff_note'].forEach(function(k){put($('f-'+k),s[k])});put($('f-phone'),tel(s.phone));put($('f-tour_date'),s.booked?s.tour_date:'');
+ var t=$('st');t.textContent=s.booked?'Tour booked':any?'New inquiry':'No inquiry yet';t.className='st'+(s.booked?' yes':any?' on':'');if(!typed&&s.email)$('to').value=s.email}
+$('to').addEventListener('input',function(){typed=true});
+$('again').addEventListener('click',function(){typed=false;$('to').value='';$('msg').textContent='';[].forEach.call(document.querySelectorAll('li'),function(l){l.className=''});start()});
+$('send').addEventListener('submit',function(ev){ev.preventDefault();var b=$('go'),m=$('msg'),to=$('to').value.trim();b.disabled=true;b.textContent='Sending…';m.textContent='';m.className='';
+ fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code,action:'samples',to:to,client_state:state})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j.ok&&!j.sent)throw Error(j.reply||'');m.textContent=j.sent===j.total?'Sent '+j.sent+' emails to '+to+'. If they are not in the inbox in a minute, check spam or promotions.':'Only '+j.sent+' of '+j.total+' emails went out. Please try again.';[].forEach.call(document.querySelectorAll('li'),function(l){l.className='sent'})}).catch(function(x){m.className='bad';m.textContent=(x&&x.message&&x.message.length>12&&!/fetch/i.test(x.message)?x.message:'')||'The samples did not go out. Please try again.'}).then(function(){b.disabled=false;b.textContent='Send the samples'})});
+})();
+</script>
+</body></html>
