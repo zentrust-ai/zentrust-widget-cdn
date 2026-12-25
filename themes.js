@@ -2,6 +2,7 @@
 window.ZT_THEMES = {
   grand_manor: {
     venue_id:    "grand_manor",
+    widgetFile:  "widget-v3.html",   /* new chat. Delete this line to go back to the old one */
     venue:       "The Grand Manor",
     greet:       "Hi! I'm Ava, your AI concierge for The Grand Manor. \ud83d\udc4b\n\nI can help you browse packages, pricing & menus \u2014 or book your tour instantly with real-time availability.",
     accent:      "8E7CA5",

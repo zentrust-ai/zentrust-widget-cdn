@@ -47,7 +47,7 @@
     var frameBg = isLight ? '#' + (theme.bg || 'faf8f6') : '#0d1117';
 
     // Build widget URL with ALL theme params
-    var widgetUrl = cdnBase + '/widget.html'
+    var widgetUrl = cdnBase + '/' + (theme.widgetFile || 'widget.html')
       + '?venue_id=' + encodeURIComponent(venueId)
       + '&accent=' + encodeURIComponent(theme.accent)
       + '&accentHover=' + encodeURIComponent(theme.accentHover)
